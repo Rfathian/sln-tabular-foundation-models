@@ -116,7 +116,7 @@ The Tehran cohort contains patient-level clinical data collected under the ethic
 
 Project page: Fathian R. *Tabular foundation models for preoperative prediction of sentinel lymph node metastasis in breast cancer.* GitHub, 2026 (see `CITATION.cff`).
 
-Original study: Shahriarirad R, Meshkati Yazd SM, Fathian R, Fallahi M, Ghadiani Z, Nafissi N. Prediction of sentinel lymph node metastasis in breast cancer patients based on preoperative features: a deep learning approach. *Sci Rep.* 2024;14:1351. https://doi.org/10.1038/s41598-024-51244-y
+Original study: Shahriarirad R, Meshkati Yazd SM, Fathian R, Fallahi M, Ghadiani Z, Nafissi N. Prediction of sentinel lymph node metastasis in breast cancer patients based on preoperative features: a deep machine learning approach. *Sci Rep.* 2024;14:1351. https://doi.org/10.1038/s41598-024-51244-y
 
 ## License
 
