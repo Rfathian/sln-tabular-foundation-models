@@ -9,6 +9,8 @@
 
 **Ramin Fathian** · University of Alberta · 2026
 
+**All project pages by Ramin Fathian:** [rfathian.github.io](https://rfathian.github.io/)
+
 Follow-up to [Shahriarirad et al., *Scientific Reports* 2024](https://doi.org/10.1038/s41598-024-51244-y), which trained TabNet on preoperative data from 1,837 breast cancer patients in Tehran to predict sentinel lymph node (SLN) metastasis. This project re-analyses the same cohort with the current generation of tabular foundation models (TabPFN v2, TabICL v2), a tuned gradient-boosting model (CatBoost), the original TabNet, and a plain logistic regression, under a validation protocol designed to be hard to fool: repeated cross-validation, temporal validation, and cross-population transfer to the public METABRIC cohort.
 
 Manuscript in preparation. This repository is a results page: figures, animations and aggregate result tables. **No patient-level data, per-patient predictions, model weights or analysis code are included** (see [Data](#data-and-ethics)); the code will be released with the paper.
