@@ -47,7 +47,7 @@ Three findings carry the paper:
 
 ## Benchmark update, December 2026
 
-Three open-weight tabular foundation models not covered by the main analysis were added: **Kumo Tabular** (NVIDIA, small, medium and large), **TabFM 1.0** (Google Research) and **TabDPT 1.3** (Layer 6, trained on real rather than synthetic tables). Each was run with its default settings on the same folds, features and designs as above, on a local GPU; no data left the machine. TabPFN-4 (Prior Labs, December 2026) is available only through a cloud API, so it was not run on patient data.
+Four open-weight tabular foundation models not covered by the main analysis were added: **Kumo Tabular** (NVIDIA, small, medium and large), **TabFM 1.0** (Google Research), **TabDPT 1.3** (Layer 6, trained on real rather than synthetic tables) and **Mitra** (AutoGluon, fine-tuned on each training fold). Each was run with its default settings on the same folds, features and designs as above, on a local GPU; no data left the machine. TabPFN-4 (Prior Labs, December 2026) is available only through a cloud API, so it was not run on patient data.
 
 | Model | Internal CV AUROC (95 % CI) | Calibration slope | ΔAUROC vs logistic regression | ΔAUROC vs TabPFN v2 | Temporal | Tehran → METABRIC | METABRIC → Tehran |
 |---|---|---|---|---|---|---|---|
@@ -58,15 +58,16 @@ Three open-weight tabular foundation models not covered by the main analysis wer
 | Kumo Tabular L | **0.789** (0.766–0.811) | 0.99 | +0.020 (+0.010 to +0.031) | +0.002, p = 0.44 | 0.780 | 0.600 | 0.573 |
 | TabFM 1.0 | **0.789** (0.766–0.811) | 0.90 | +0.021 (+0.010 to +0.032) | +0.002, p = 0.38 | **0.782** | 0.607 | 0.572 |
 | TabDPT 1.3 | 0.780 (0.756–0.802) | 0.99 | +0.011 (+0.001 to +0.022) | −0.007, p = 0.02 | 0.770 | 0.599 | 0.584 |
+| Mitra | 0.772 (0.749–0.794) | 1.00 | +0.004 (−0.004 to +0.012) | −0.015, p < 0.001 | 0.773 | **0.615** | 0.588 |
 
 <p align="center"><img src="figures/fig6_newer_models.png" width="900" alt="AUROC of the newer foundation models compared with the original five"></p>
 
 *Figure 6. (a) Cross-validated AUROC of the original five models and the newer foundation models. (b) The same models across the four validation designs.*
 
-- **No new model beats TabPFN v2.** Kumo Tabular L and TabFM tie it in cross-validation and in temporal validation (differences of 0.002 to 0.005, all non-significant). TabDPT is slightly worse.
-- **TabPFN v2 still transfers best to METABRIC.** Every newer model is significantly below it in the Tehran → METABRIC direction.
-- **Kumo Tabular is the best calibrated.** Its slope is close to 1 in cross-validation, where TabPFN v2 and TabFM are slightly over-confident.
-- **The ceiling holds.** Nine foundation-model variants (four TabPFN versions, three Kumo sizes, TabFM and TabDPT) fall between 0.780 and 0.789. The limit is the information in 18 routine preoperative variables, not the choice of model.
+- **No new model beats TabPFN v2.** Kumo Tabular L and TabFM tie it in cross-validation and in temporal validation (differences of 0.002 to 0.005, all non-significant). TabDPT is slightly worse, and Mitra is no better than logistic regression in cross-validation.
+- **TabPFN v2 and Mitra transfer best to METABRIC.** They tie in the Tehran → METABRIC direction. Kumo Tabular, TabFM and TabDPT are significantly below them.
+- **Kumo Tabular and Mitra are the best calibrated.** Their slopes are close to 1 in cross-validation, where TabPFN v2 and TabFM are slightly over-confident.
+- **The ceiling holds.** Nine foundation-model variants (four TabPFN versions, three Kumo sizes, TabFM and TabDPT) fall between 0.780 and 0.789, and none is above 0.79. The limit is the information in 18 routine preoperative variables, not the choice of model.
 
 Full metrics are in [`results/newer_models_metrics.csv`](results/newer_models_metrics.csv) and rule-out tables in [`results/newer_models_ruleout.csv`](results/newer_models_ruleout.csv). Confidence intervals in this section come from a separate bootstrap, so they differ in the third decimal from the headline table.
 
