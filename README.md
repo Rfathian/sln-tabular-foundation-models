@@ -35,7 +35,7 @@ Repeated stratified 10-fold cross-validation (3 repeats), 18 preoperative featur
 
 Three findings carry the paper:
 
-1. **The foundation model wins, but narrowly.** TabPFN v2 is the only model significantly better than logistic regression, by 0.018 AUROC. The ranking holds in temporal validation (train ≤ 2016, test 2017–2021) and when the Tehran models are applied to METABRIC. The same +0.018 was obtained with TabPFN 2.5, 3 and 3.5 weights, so it is not a version artefact. Foundation models released since then land in the same place (see [Benchmark update](#benchmark-update-december-2026)).
+1. **The foundation model wins, but narrowly.** TabPFN v2 is the only model significantly better than logistic regression, by 0.018 AUROC. The ranking holds in temporal validation (train ≤ 2016, test 2017–2021) and when the Tehran models are applied to METABRIC. The same +0.018 was obtained with every later TabPFN release (2.5, 2.6, 3, 3.5 and 3.5 fast), so it is not a version artefact. Foundation models released since then land in the same place (see [Benchmark update](#benchmark-update-december-2026)).
 2. **The 2024 protocol flattered TabNet.** Every model, including logistic regression, exceeds the AUROC of 0.74 reported in 2024. Re-running with the original undersampling of the majority class leaves AUROC unchanged but produces a calibration intercept of −0.4 and doubles the calibration error: the models over-predict risk in a population that keeps its natural prevalence.
 3. **The data, not the algorithm, set the ceiling.** Removing lymphovascular invasion, percentage of DCIS and multicentricity (features that depend on biopsy quality) drops every model to AUROC 0.63–0.67. Adding the registry variables the 2024 study left out (grade, perineural invasion, calcification, necrosis) adds at most 0.006.
 
@@ -47,12 +47,17 @@ Three findings carry the paper:
 
 ## Benchmark update, December 2026
 
-Four open-weight tabular foundation models not covered by the main analysis were added: **Kumo Tabular** (NVIDIA, small, medium and large), **TabFM 1.0** (Google Research), **TabDPT 1.3** (Layer 6, trained on real rather than synthetic tables) and **Mitra** (AutoGluon, fine-tuned on each training fold). Each was run with its default settings on the same folds, features and designs as above, on a local GPU; no data left the machine. TabPFN-4 (Prior Labs, December 2026) is available only through a cloud API, so it was not run on patient data.
+Two sets of models were added. The first is every later open-weight **TabPFN** release (2.5, 2.6, 3, 3.5 and 3.5 fast), with the same settings as TabPFN v2 and only the checkpoint changed. The second is four open-weight tabular foundation models from other groups: **Kumo Tabular** (NVIDIA, small, medium and large), **TabFM 1.0** (Google Research), **TabDPT 1.3** (Layer 6, trained on real rather than synthetic tables) and **Mitra** (AutoGluon, fine-tuned on each training fold). Each was run with its default settings on the same folds, features and designs as above, on a local GPU; no data left the machine. TabPFN-4 (Prior Labs, December 2026) is available only through a cloud API, so it was not run on patient data.
 
 | Model | Internal CV AUROC (95 % CI) | Calibration slope | ΔAUROC vs logistic regression | ΔAUROC vs TabPFN v2 | Temporal | Tehran → METABRIC | METABRIC → Tehran |
 |---|---|---|---|---|---|---|---|
 | Logistic regression | 0.768 (0.745–0.791) | 0.95 | reference | — | 0.765 | 0.581 | 0.588 |
 | TabPFN v2 | 0.787 (0.764–0.808) | 0.92 | +0.018 (+0.009 to +0.028) | reference | 0.777 | **0.614** | 0.574 |
+| TabPFN 2.5 | 0.786 (0.763–0.808) | 0.92 | +0.018 (+0.007 to +0.028) | −0.001, p = 0.70 | 0.784 | 0.606 | 0.574 |
+| TabPFN 2.6 | 0.788 (0.765–0.810) | 0.91 | +0.019 (+0.009 to +0.030) | +0.001, p = 0.56 | 0.785 | 0.606 | 0.580 |
+| TabPFN 3 | 0.787 (0.764–0.809) | 0.92 | +0.018 (+0.008 to +0.029) | +0.000, p = 0.93 | **0.790** | 0.610 | 0.575 |
+| TabPFN 3.5 | 0.787 (0.764–0.809) | 1.01 | +0.019 (+0.009 to +0.028) | +0.000, p = 0.82 | 0.784 | 0.610 | 0.578 |
+| TabPFN 3.5 fast | 0.786 (0.763–0.808) | 1.00 | +0.018 (+0.008 to +0.027) | −0.000, p = 0.77 | 0.783 | 0.607 | 0.578 |
 | Kumo Tabular S | 0.787 (0.765–0.810) | 1.01 | +0.019 (+0.009 to +0.029) | +0.001, p = 0.68 | — | — | — |
 | Kumo Tabular M | 0.784 (0.762–0.807) | 1.02 | +0.016 (+0.007 to +0.025) | −0.002, p = 0.42 | — | — | — |
 | Kumo Tabular L | **0.789** (0.766–0.811) | 0.99 | +0.020 (+0.010 to +0.031) | +0.002, p = 0.44 | 0.780 | 0.600 | 0.573 |
@@ -62,12 +67,13 @@ Four open-weight tabular foundation models not covered by the main analysis were
 
 <p align="center"><img src="figures/fig6_newer_models.png" width="900" alt="AUROC of the newer foundation models compared with the original five"></p>
 
-*Figure 6. (a) Cross-validated AUROC of the original five models and the newer foundation models. (b) The same models across the four validation designs.*
+*Figure 6. (a) Cross-validated AUROC of the original five models, the later TabPFN releases and the foundation models from other groups. (b) Selected models across the four validation designs.*
 
-- **No new model beats TabPFN v2.** Kumo Tabular L and TabFM tie it in cross-validation and in temporal validation (differences of 0.002 to 0.005, all non-significant). TabDPT is slightly worse, and Mitra is no better than logistic regression in cross-validation.
-- **TabPFN v2 and Mitra transfer best to METABRIC.** They tie in the Tehran → METABRIC direction. Kumo Tabular, TabFM and TabDPT are significantly below them.
-- **Kumo Tabular and Mitra are the best calibrated.** Their slopes are close to 1 in cross-validation, where TabPFN v2 and TabFM are slightly over-confident.
-- **The ceiling holds.** Nine foundation-model variants (four TabPFN versions, three Kumo sizes, TabFM and TabDPT) fall between 0.780 and 0.789, and none is above 0.79. The limit is the information in 18 routine preoperative variables, not the choice of model.
+- **No new model beats TabPFN v2 in cross-validation.** Later TabPFN releases, Kumo Tabular L and TabFM all tie it (differences of 0.002 or less). TabDPT is slightly worse, and Mitra is no better than logistic regression.
+- **Newer TabPFN releases do a little better over time.** In temporal validation all five score 0.783–0.790, above v2's 0.777. Only TabPFN 3 reaches significance (+0.013, p = 0.04), and none is significantly better than logistic regression.
+- **TabPFN v2 and Mitra transfer best to METABRIC.** They tie in the Tehran → METABRIC direction. Most other models are below them.
+- **Calibration improved in the newest releases.** TabPFN 3.5, Kumo Tabular and Mitra have calibration slopes close to 1 in cross-validation, where TabPFN v2 to 3 and TabFM are slightly over-confident.
+- **The ceiling holds.** Eleven foundation-model variants (six TabPFN versions, three Kumo sizes, TabFM and TabDPT) fall between 0.780 and 0.789, and none is above 0.79. The limit is the information in 18 routine preoperative variables, not the choice of model.
 
 Full metrics are in [`results/newer_models_metrics.csv`](results/newer_models_metrics.csv) and rule-out tables in [`results/newer_models_ruleout.csv`](results/newer_models_ruleout.csv). Confidence intervals in this section come from a separate bootstrap, so they differ in the third decimal from the headline table.
 
